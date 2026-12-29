@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Mirror Within: A Self-Awareness Journey | Presidency University Library</title>
+  <!-- Google Fonts: Poppins, Nunito, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #FF6B6B 0%, #5B2C6F 55%, #2E1A47 100%);
+      --accent: #FF6B6B;
+      --accent-soft: #FFE3E3;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --shadow-comic: 6px 6px 0px rgba(17, 24, 39, 0.16);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.18);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      transition: background 0.7s ease;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+    }
+
+    /* Subtle playful comic halftone dot overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.16) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Page Theme Variations */
+    body.theme-1 { --bg-gradient: linear-gradient(135deg, #FF6F61 0%, #D9468F 48%, #4F46E5 100%); --accent: #FF6F61; --accent-2: #4F46E5; }
+    body.theme-2 { --bg-gradient: linear-gradient(135deg, #0D9488 0%, #10B981 50%, #0EA5E9 100%); --accent: #0D9488; --accent-2: #0284C7; }
+    body.theme-3 { --bg-gradient: linear-gradient(135deg, #F59E0B 0%, #F97316 42%, #7C3AED 100%); --accent: #D97706; --accent-2: #7C3AED; }
+    body.theme-4 { --bg-gradient: linear-gradient(135deg, #2563EB 0%, #06B6D4 48%, #F59E0B 100%); --accent: #2563EB; --accent-2: #D97706; }
+    body.theme-5 { --bg-gradient: linear-gradient(135deg, #EC4899 0%, #A855F7 50%, #38BDF8 100%); --accent: #DB2777; --accent-2: #0284C7; }
+    body.theme-6 { --bg-gradient: linear-gradient(135deg, #059669 0%, #10B981 45%, #F59E0B 100%); --accent: #059669; --accent-2: #D97706; }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    /* Header */
+    .top-header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      padding: 14px 22px;
+      box-shadow: var(--shadow-lg);
+      border: 2.5px solid #1E293B;
+      margin-bottom: 18px;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .uni-badge {
+      background: linear-gradient(135deg, #1E293B, #334155);
+      color: #FDE047;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #FDE047;
+    }
+
+    .brand-text h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .issue-pill {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2, #4F46E5));
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #1E293B;
+      box-shadow: 2px 2px 0 #1E293B;
+      white-space: nowrap;
+    }
+
+    /* Progress & Stepper */
+    .stepper-wrap {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid #1E293B;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2, #4F46E5));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F1F5F9;
+      border: 2px solid #CBD5E1;
+      color: #475569;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .step-dot:hover {
+      transform: translateY(-2px);
+      border-color: #1E293B;
+    }
+
+    .step-dot.active {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-color: #1E293B;
+      box-shadow: 2px 2px 0 var(--accent);
+    }
+
+    .step-dot.completed {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #10B981;
+    }
+
+    /* Main Stage & Pages */
+    .stage {
+      position: relative;
+      min-height: 540px;
+    }
+
+    .page-card {
+      display: none;
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 3px solid #1E293B;
+      box-shadow: 8px 8px 0px rgba(15, 23, 42, 0.22);
+      padding: 28px;
+      animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-card.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .chapter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #1E293B;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .page-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 20px;
+      max-width: 720px;
+    }
+
+    /* Two-column editorial comic grid */
+    .comic-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .comic-grid.reverse {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .illustration-box {
+      background: linear-gradient(145deg, #FFFBEB 0%, #F0F9FF 100%);
+      border: 3px solid #1E293B;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 5px 5px 0 #1E293B;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .illustration-box svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+    }
+
+    /* Story Box */
+    .story-box {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .story-box strong {
+      color: #0F172A;
+    }
+
+    /* Featured Quote Banner */
+    .quote-banner {
+      margin-top: 22px;
+      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+      color: #FFFFFF;
+      border: 2.5px solid #0F172A;
+      box-shadow: 5px 5px 0 var(--accent);
+      position: relative;
+    }
+
+    .quote-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FDE047;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      line-height: 1.5;
+      color: #F8FAFC;
+    }
+
+    /* Interactive Foundation Cards (Page 2) */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .pillar-card {
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 3px 3px 0 #1E293B;
+      text-align: center;
+    }
+
+    .pillar-card:hover, .pillar-card.selected {
+      transform: translateY(-3px);
+      background: #ECFDF5;
+      border-color: #059669;
+      box-shadow: 4px 4px 0 #059669;
+    }
+
+    .pillar-card .icon {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .pillar-card h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .pillar-detail {
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #E0F2FE;
+      border: 2px solid #0284C7;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: #0C4A6E;
+      font-weight: 600;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Page 3 Toggle Cards */
+    .toggle-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 12px;
+      border: 2.5px solid #1E293B;
+      background: #F1F5F9;
+      color: #1E293B;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 3px 3px 0 #1E293B;
+    }
+
+    .toggle-btn.active {
+      background: linear-gradient(135deg, #F59E0B, #7C3AED);
+      color: #FFFFFF;
+    }
+
+    .lens-panel {
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 4px 4px 0 #CBD5E1;
+      min-height: 155px;
+    }
+
+    .lens-panel h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #1E293B;
+    }
+
+    .example-chip {
+      display: inline-block;
+      margin-top: 10px;
+      background: #FEF3C7;
+      border: 1.5px solid #D97706;
+      color: #78350F;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Page 4 Interactive Pause Widget */
+    .pause-widget {
+      background: #EFF6FF;
+      border: 2.5px solid #1E293B;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 4px 4px 0 #2563EB;
+    }
+
+    .pause-steps {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pause-step-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #1E293B;
+      background: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pause-step-btn.active {
+      background: #2563EB;
+      color: #FFFFFF;
+      transform: scale(1.03);
+    }
+
+    .pause-output {
+      background: #FFFFFF;
+      border: 2px dashed #2563EB;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: #1E3A8A;
+      font-weight: 600;
+    }
+
+    .breath-ring {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #06B6D4;
+      margin-right: 6px;
+      animation: breathe 3s infinite ease-in-out;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.6); opacity: 1; }
+    }
+
+    /* Page 5 Expandable Habit Cards */
+    .habits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .habit-card {
+      background: #FFFFFF;
+      border: 2.5px solid #1E293B;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 3px 3px 0 #1E293B;
+      transition: all 0.25s ease;
+    }
+
+    .habit-header {
+      width: 100%;
+      text-align: left;
+      background: #FDF2F8;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0F172A;
+      cursor: pointer;
+    }
+
+    .habit-body {
+      display: none;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: #334155;
+      border-top: 2px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+
+    .habit-card.open .habit-body {
+      display: block;
+    }
+
+    .flip-compare {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-flip {
+      flex: 1;
+      min-width: 170px;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .mini-flip.bad {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1.5px solid #EF4444;
+    }
+
+    .mini-flip.good {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1.5px solid #22C55E;
+    }
+
+    /* Page 6 Quiz & Quote Gallery */
+    .quiz-box {
+      background: #F8FAFC;
+      border: 2.5px solid #1E293B;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 4px 4px 0 #059669;
+    }
+
+    .quiz-question {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      color: #0F172A;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover {
+      border-color: #1E293B;
+      background: #F1F5F9;
+    }
+
+    .quiz-opt.correct {
+      background: #D1FAE5;
+      border-color: #059669;
+      color: #065F46;
+    }
+
+    .quiz-opt.wrong {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .quote-gallery {
+      margin-top: 24px;
+    }
+
+    .quote-gallery h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: #0F172A;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .g-quote-card {
+      border-radius: 14px;
+      padding: 14px;
+      color: #FFFFFF;
+      border: 2px solid #1E293B;
+      box-shadow: 3px 3px 0 #1E293B;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .g-quote-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .g-quote-card span {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      opacity: 0.92;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .g-quote-card p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .g-quote-card small {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255,255,255,0.22);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Buttons & Footer Nav */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FF6F61, #4F46E5);
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2.5px solid #1E293B;
+      box-shadow: 4px 4px 0 #1E293B;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+
+    .cta-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #1E293B;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 12px;
+    }
+
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 2.5px solid #1E293B;
+      background: #FFFFFF;
+      color: #0F172A;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #1E293B;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.primary {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .page-counter {
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+
+    /* Toast Notification (replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: 2px solid #FDE047;
+      opacity: 0;
+      transition: all 0.35s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .comic-grid, .comic-grid.reverse {
+        grid-template-columns: 1fr;
+      }
+      .pillar-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-card {
+        padding: 20px;
+      }
+      .step-dot .label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="theme-1">
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand-group">
+          <div class="uni-badge">🎓 Presidency University</div>
+          <div class="brand-text">
+            <h1>Library &amp; Knowledge Resource Centre</h1>
+            <p>Bangalore • The Mirror Within: A Self-Awareness Journey</p>
+          </div>
+        </div>
+        <div class="issue-pill">Personality Development • Vol. 1, Issue 4</div>
+      </div>
+
+      <!-- Progress Bar & Stepper Dots -->
+      <div class="stepper-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="step-dots" id="stepDots">
+          <button class="step-dot active" data-page="1">1 <span class="label">Foundation</span></button>
+          <button class="step-dot" data-page="2">2 <span class="label">Meet the Mirror</span></button>
+          <button class="step-dot" data-page="3">3 <span class="label">Two Lenses</span></button>
+          <button class="step-dot" data-page="4">4 <span class="label">Pause Power</span></button>
+          <button class="step-dot" data-page="5">5 <span class="label">3 Habits</span></button>
+          <button class="step-dot" data-page="6">6 <span class="label">Quiz &amp; Quotes</span></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN STAGE -->
+    <main class="stage">
+      <!-- PAGE 1 -->
+      <section class="page-card active" data-page="1">
+        <span class="chapter-tag">🔍 Chapter 1 • The Foundation</span>
+        <h2 class="page-title">What Is Self-Awareness?</h2>
+        <p class="page-subtitle">It’s the ability to clearly see and understand yourself—your thoughts, emotions, habits, strengths, weaknesses, and how your behavior affects the people around you.</p>
+
+        <div class="comic-grid reverse">
+          <!-- Comic SVG 2: Detective Maya with magnifying glass -->
+          <div class="illustration-box" style="background: linear-gradient(145deg, #CCFBF1 0%, #E0F2FE 100%);">
+            <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maya as a detective inspecting floating icons">
+              <!-- Speech Bubble -->
+              <rect x="135" y="18" width="225" height="56" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              <polygon points="180,74 196,74 176,94" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+              <line x1="181" y1="74" x2="195" y2="74" stroke="#FFFFFF" stroke-width="4.5"/>
+              <text x="247" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Aha! So THAT'S</text>
+              <text x="247" y="61" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0D9488">my pattern!</text>
+              <!-- Floating thought icons -->
+              <circle cx="290" cy="145" r="24" fill="#FCE7F3" stroke="#1E293B" stroke-width="2.5"/>
+              <text x="290" y="152" text-anchor="middle" font-size="22">❤️</text>
+              <circle cx="330" cy="215" r="22" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.5"/>
+              <text x="330" y="222" text-anchor="middle" font-size="20">⏰</text>
+              <circle cx="245" cy="235" r="22" fill="#E0E7FF" stroke="#1E293B" stroke-width="2.5"/>
+              <text x="245" y="242" text-anchor="middle" font-size="20">🧠</text>
+              <!-- Maya Body -->
+              <path d="M58 292 C58 228, 158 228, 158 292 Z" fill="#0D9488" stroke="#1E293B" stroke-width="4"/>
+              <!-- Detective Hat -->
+              <path d="M68 148 Q108 100 148 148 Z" fill="#D97706" stroke="#1E293B" stroke-width="3.5"/>
+              <ellipse cx="108" cy="148" rx="52" ry="12" fill="#F59E0B" stroke="#1E293B" stroke-width="3.5"/>
+              <!-- Head -->
+              <circle cx="108" cy="182" r="35" fill="#FDBA74" stroke="#1E293B" stroke-width="3.5"/>
+              <circle cx="97" cy="180" r="4" fill="#1E293B"/>
+              <circle cx="119" cy="180" r="4" fill="#1E293B"/>
+              <path d="M98 197 Q108 205 119 196" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <!-- Magnifying glass -->
+              <line x1="176" y1="212" x2="220" y2="178" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="245" cy="158" r="30" fill="rgba(255,255,255,0.55)" stroke="#1E293B" stroke-width="5"/>
+              <path d="M232 145 Q245 135 256 144" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="story-box">
+              <strong>Why It Matters Most for Adults:</strong><b> Self-awareness acts as the foundation for every other personality skill. Without it, it’s hard to regulate your emotions, communicate assertively, or take genuine accountability—<em>because you won’t notice what needs to change in the first place.</b></em>
+            </div>
+            <p style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.86rem;color:#0F172A;margin-bottom:6px;">👇 Click a pillar to see how self-awareness powers it:</p>
+            <div class="pillar-grid">
+              <button class="pillar-card selected" data-detail="When you spot rising frustration early, you can cool down instead of snapping at colleagues or loved ones.">
+                <span class="icon">🌊</span>
+                <h4>Emotional Regulation</h4>
+              </button>
+              <button class="pillar-card" data-detail="Knowing what you genuinely need helps you ask for boundaries clearly, calmly, and respectfully.">
+                <span class="icon">💬</span>
+                <h4>Assertive Communication</h4>
+              </button>
+              <button class="pillar-card" data-detail="Self-awareness lets you own your mistakes without harsh shame—turning slip-ups into real trust-building moments.">
+                <span class="icon">🤝</span>
+                <h4>Genuine Accountability</h4>
+              </button>
+            </div>
+            <div class="pillar-detail" id="pillarDetail">
+              When you spot rising frustration early, you can cool down instead of snapping at colleagues or loved ones.
+            </div>
+            <button class="cta-btn" id="startJourneyBtn" style="margin-top:16px;">Start the Journey 🚀</button>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          <span class="quote-label">🌱 For Personal Growth</span>
+          <p class="quote-text">“Self-awareness isn't about finding perfection within yourself; it's about having the courage to understand who you are today so you can gently guide who you become tomorrow.”</p>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page-card" data-page="2">
+        <span class="chapter-tag">✨ Chapter 2 • Cover &amp; Opening Story</span>
+        <h2 class="page-title">Meet the Mirror Within</h2>
+        <p class="page-subtitle">A colorful, story-driven journey with Maya—discovering that real adult growth begins the moment we pause to notice ourselves.</p>
+
+        <div class="comic-grid">
+          <div>
+            <div class="story-box">
+              <strong>Meet Maya.</strong> <b> She’s a sharp, caring professional juggling back-to-back deadlines, team expectations, and everyday relationships. Lately, she felt stuck—reacting fast, apologizing later, and wondering why certain moments drained her energy.
+              <br /><br />
+              One Tuesday evening, she stumbled upon a glowing idea: </b>  <strong>growth doesn’t start with forcing yourself to become someone new—it starts with honestly meeting who you are today.</strong>
+            </div>
+            <p style="font-size:0.95rem; color:#475569; margin-bottom:14px; font-weight:600;">
+              Use the buttons below or press your keyboard <strong>← / →</strong> arrow keys to turn each vibrant chapter!
+            </p>
+          </div>
+
+          <!-- Comic SVG 1: Maya looking into magical glowing mirror -->
+          <div class="illustration-box">
+            <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maya looking curiously into a glowing magical mirror">
+              <!-- Soft aura -->
+              <circle cx="265" cy="155" r="88" fill="#FDE68A" opacity="0.45"/>
+              <circle cx="265" cy="155" r="65" fill="#FBCFE8" opacity="0.45"/>
+              <!-- Speech Bubble -->
+              <rect x="20" y="20" width="215" height="58" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              <polygon points="105,78 122,78 112,96" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+              <line x1="106" y1="78" x2="121" y2="78" stroke="#FFFFFF" stroke-width="4.5"/>
+              <text x="127" y="45" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#1E293B">Wait... why do I</text>
+              <text x="127" y="64" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#D9468F">do that?!</text>
+              <!-- Mirror Frame -->
+              <ellipse cx="270" cy="165" rx="60" ry="92" fill="#4F46E5" stroke="#1E293B" stroke-width="4"/>
+              <ellipse cx="270" cy="165" rx="48" ry="78" fill="#E0E7FF" stroke="#FDE047" stroke-width="3"/>
+              <!-- Reflection inside mirror -->
+              <circle cx="270" cy="145" r="24" fill="#FDBA74" opacity="0.75"/>
+              <path d="M246 142 Q270 112 294 142" fill="#1E293B" opacity="0.8"/>
+              <path d="M242 205 Q270 175 298 205" fill="#FF6F61" opacity="0.75"/>
+              <!-- Sparkles -->
+              <path d="M210 95 L214 105 L224 109 L214 113 L210 123 L206 113 L196 109 L206 105 Z" fill="#F59E0B"/>
+              <path d="M332 108 L335 115 L342 118 L335 121 L332 128 L329 121 L322 118 L329 115 Z" fill="#EC4899"/>
+              <!-- Maya Body -->
+              <path d="M72 290 C72 225, 162 225, 162 290 Z" fill="#FF6F61" stroke="#1E293B" stroke-width="4"/>
+              <path d="M104 236 L117 255 L130 236" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+              <!-- Maya Head & Hair -->
+              <circle cx="117" cy="175" r="46" fill="#1E293B"/>
+              <circle cx="122" cy="176" r="36" fill="#FDBA74" stroke="#1E293B" stroke-width="3.5"/>
+              <path d="M84 168 Q115 130 156 164 Q142 140 116 142 Q90 144 84 168 Z" fill="#1E293B"/>
+              <!-- Eyes & Smile -->
+              <circle cx="132" cy="172" r="4" fill="#1E293B"/>
+              <circle cx="148" cy="172" r="4" fill="#1E293B"/>
+              <path d="M134 188 Q142 195 150 187" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <!-- Curious Hand -->
+              <circle cx="164" cy="212" r="11" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          <span class="quote-label">💬 Short &amp; Encouraging</span>
+          <p class="quote-text">“Growth doesn't begin with changing who you are; it begins with truly getting to know yourself.”</p>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page-card" data-page="3">
+        <span class="chapter-tag">🪞 Chapter 3 • Two Sides of the Mirror</span>
+        <h2 class="page-title">Internal vs. External Self-Awareness</h2>
+        <p class="page-subtitle">Psychologists divide self-awareness into two lenses. Mastering both helps Maya lead, listen, and thrive in every room.</p>
+
+        <div class="comic-grid">
+          <div>
+            <div class="toggle-tabs">
+              <button class="toggle-btn active" id="btnInternal">1. Internal Lens (Inward)</button>
+              <button class="toggle-btn" id="btnExternal">2. External Lens (Outward)</button>
+            </div>
+
+            <div class="lens-panel" id="lensPanel">
+              <h3>💖 Internal Self-Awareness</h3>
+              <p><b>Knowing your own values, passions, triggers, and emotional patterns clearly—even during hectic weeks.</b>,</p>
+              <div class="example-chip">Example: Realizing, “I get irritable when I’m overwhelmed by deadlines.”</div>
+            </div>
+
+            <div class="story-box" style="margin-top:16px; border-left-color:#7C3AED;">
+              <strong>Maya’s Meeting Moment:</strong> <b> Halfway through a tense project review, Maya noticed her shoulders tightening (<em>Internal</em>). Then she caught a quiet colleague pulling back after she interrupted him (<em>External</em>). That single double-check changed the entire tone of the meeting!</b>
+            </div>
+          </div>
+
+          <!-- Comic SVG 3: Split panel internal vs external -->
+          <div class="illustration-box" style="background: linear-gradient(145deg, #FEF3C7 0%, #EDE9FE 100%);">
+            <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Split comic showing internal and external self-awareness">
+              <!-- Speech Bubble -->
+              <rect x="75" y="14" width="230" height="44" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              <text x="190" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#5B21B6">Two lenses, one clearer picture!</text>
+              <!-- Left Panel (Internal) -->
+              <rect x="18" y="74" width="166" height="214" rx="16" fill="#FFFBEB" stroke="#1E293B" stroke-width="3.5"/>
+              <text x="101" y="98" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#B45309">INTERNAL</text>
+              <circle cx="101" cy="148" r="30" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/>
+              <path d="M90 146 Q95 151 100 146" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M104 146 Q109 151 114 146" fill="none" stroke="#1E293B" stroke-width="2.5"/>
+              <path d="M62 246 C62 195, 140 195, 140 246 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="3"/>
+              <text x="101" y="232" text-anchor="middle" font-size="24">💖</text>
+              <text x="101" y="272" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#78350F">Values &amp; Triggers</text>
+              <!-- Right Panel (External) -->
+              <rect x="196" y="74" width="166" height="214" rx="16" fill="#F5F3FF" stroke="#1E293B" stroke-width="3.5"/>
+              <text x="279" y="98" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="800" fill="#6D28D9">EXTERNAL</text>
+              <circle cx="248" cy="154" r="24" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/>
+              <circle cx="312" cy="158" r="22" fill="#E0E7FF" stroke="#1E293B" stroke-width="3"/>
+              <path d="M222 244 C222 198, 274 198, 274 244 Z" fill="#7C3AED" stroke="#1E293B" stroke-width="3"/>
+              <path d="M286 244 C286 204, 338 204, 338 244 Z" fill="#38BDF8" stroke="#1E293B" stroke-width="3"/>
+              <text x="279" y="132" text-anchor="middle" font-size="20">👀</text>
+              <text x="279" y="272" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#4C1D95">Impact on Others</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          <span class="quote-label">🤝 For Leadership &amp; Teamwork</span>
+          <p class="quote-text">“When you know your own strengths and blind spots, you don't just grow individually—you create space for everyone around you to feel understood, safe, and respected.”</p>
+        </div>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section class="page-card" data-page="4">
+        <span class="chapter-tag">🧘 Chapter 4 • The Pause Power</span>
+        <h2 class="page-title">Navigating Tough Moments</h2>
+        <p class="page-subtitle">When a sudden deadline crisis hits, Maya learns the superpower of hitting the mental “Pause” button before reacting.</p>
+
+        <div class="comic-grid reverse">
+          <!-- Comic SVG 4: Zen Maya with radiating calm rings -->
+          <div class="illustration-box" style="background: linear-gradient(145deg, #DBEAFE 0%, #FEF3C7 100%);">
+            <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maya taking a calm deep breath with zen rings">
+              <!-- Zen Rings -->
+              <circle cx="190" cy="180" r="105" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.5"/>
+              <circle cx="190" cy="180" r="80" fill="none" stroke="#2563EB" stroke-width="3" opacity="0.45"/>
+              <!-- Speech Bubble -->
+              <rect x="82" y="18" width="216" height="48" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              <text x="190" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700" fill="#1D4ED8">Pause... breathe... choose.</text>
+              <!-- Drifting stress clouds -->
+              <text x="34" y="138" font-size="28" opacity="0.75">☁️</text>
+              <text x="316" y="128" font-size="28" opacity="0.75">☁️</text>
+              <!-- Maya meditating/calm -->
+              <ellipse cx="190" cy="264" rx="76" ry="20" fill="#F59E0B" opacity="0.35"/>
+              <path d="M134 264 C134 198, 246 198, 246 264 Z" fill="#2563EB" stroke="#1E293B" stroke-width="4"/>
+              <circle cx="190" cy="160" r="40" fill="#FDBA74" stroke="#1E293B" stroke-width="4"/>
+              <path d="M150 152 Q190 108 230 152" fill="#1E293B"/>
+              <!-- Peaceful closed eyes -->
+              <path d="M171 160 Q178 166 185 160" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M195 160 Q202 166 209 160" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <path d="M180 176 Q190 184 200 176" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <!-- Hands on heart -->
+              <circle cx="190" cy="222" r="14" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="story-box" style="border-left-color:#2563EB;">
+              <strong>The Crisis:</strong> <b>An urgent client revision landed at 4:45 PM. Maya felt heat rising in her chest and nearly typed a sharp reply. Instead, she tried the <strong>3-Step Pause Check-In</strong> below examples:</b>
+            </div>
+
+            <div class="pause-widget">
+              <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.86rem;margin-bottom:10px;color:#1E3A8A;">
+                <span class="breath-ring"></span>Interactive “Pause &amp; Notice” Check-In:
+              </div>
+              <div class="pause-steps">
+                <button class="pause-step-btn active" data-step="1">1. Notice Trigger</button>
+                <button class="pause-step-btn" data-step="2">2. Name Feeling</button>
+                <button class="pause-step-btn" data-step="3">3. Choose Response</button>
+              </div>
+              <div class="pause-output" id="pauseOutput">
+               <b>“I just received a last-minute request when my plate is already full. That’s what sparked my tension.”</b>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          <span class="quote-label">⚡ For Navigating Tough Moments</span>
+          <p class="quote-text">“Every time you pause to notice your own thoughts and reactions, you take back your power—turning moments of stress into opportunities for wisdom and calm.”</p>
+        </div>
+      </section>
+
+      <!-- PAGE 5 -->
+      <section class="page-card" data-page="5">
+        <span class="chapter-tag">🛠️ Chapter 5 • Practical Toolkit</span>
+        <h2 class="page-title">3 Quick Ways to Build Self-Awareness</h2>
+        <p class="page-subtitle">Small, repeatable habits create huge clarity. Click each card to unlock Maya’s practical playbook!</p>
+
+        <div class="comic-grid">
+          <div class="habits-list">
+            <div class="habit-card open">
+              <button class="habit-header">1. Pause and ask “What” instead of “Why” <span>▾</span></button>
+              <div class="habit-body">
+                <b>Asking <em>“Why am I like this?”</em> traps you in overthinking. Asking <em>“What triggered this reaction, and what do I need right now?”</em> gives you immediate, actionable clarity.</b>
+                <div class="flip-compare">
+                  <div class="mini-flip bad">❌ “Why do I always get annoyed in meetings?”</div>
+                  <div class="mini-flip good">✅ “What happened right before I felt annoyed, and what boundary do I need?”</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="habit-card">
+              <button class="habit-header">2. Notice patterns, not just moments <span>▾</span></button>
+              <div class="habit-body">
+                One rough day is a moment. Recurring frustrations at work or in relationships are <strong>patterns</strong>—and they usually point straight to an unspoken boundary or a hidden blind spot.
+              </div>
+            </div>
+
+            <div class="habit-card">
+              <button class="habit-header">3. Welcome honest feedback <span>▾</span></button>
+              <div class="habit-body">
+                Ask one trusted friend or colleague:<br />
+                <strong>“What’s one thing I do well in stressful situations, and one thing I could handle better?”</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comic SVG 5: Maya with glowing toolkit/notebook -->
+          <div class="illustration-box" style="background: linear-gradient(145deg, #FCE7F3 0%, #E0F2FE 100%);">
+            <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maya holding a glowing self-awareness notebook">
+              <!-- Speech Bubble -->
+              <rect x="65" y="16" width="250" height="50" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              <text x="190" y="46" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#BE185D">3 simple habits—big life shifts!</text>
+              <!-- Stars -->
+              <text x="48" y="140" font-size="26">⭐</text>
+              <text x="305" y="128" font-size="24">✨</text>
+              <text x="292" y="210" font-size="22">💡</text>
+              <!-- Maya Body -->
+              <path d="M122 292 C122 218, 258 218, 258 292 Z" fill="#EC4899" stroke="#1E293B" stroke-width="4"/>
+              <circle cx="190" cy="162" r="40" fill="#FDBA74" stroke="#1E293B" stroke-width="4"/>
+              <path d="M150 156 Q190 112 230 156" fill="#1E293B"/>
+              <circle cx="176" cy="160" r="4" fill="#1E293B"/>
+              <circle cx="204" cy="160" r="4" fill="#1E293B"/>
+              <path d="M178 178 Q190 188 202 178" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <!-- Glowing Notebook -->
+              <rect x="148" y="216" width="84" height="66" rx="8" fill="#38BDF8" stroke="#1E293B" stroke-width="3.5"/>
+              <line x1="164" y1="234" x2="216" y2="234" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <line x1="164" y1="250" x2="206" y2="250" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+              <line x1="164" y1="266" x2="212" y2="266" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="quote-banner">
+          <span class="quote-label">💛 For Building Confidence &amp; Kindness</span>
+          <p class="quote-text">“Understanding yourself deeply is one of the kindest gifts you can give to both yourself and the people around you. It replaces harsh self-judgment with clarity, empathy, and quiet confidence.”</p>
+        </div>
+      </section>
+
+      <!-- PAGE 6 -->
+      <section class="page-card" data-page="6">
+        <span class="chapter-tag">🏆 Chapter 6 • Reflection &amp; Quiz</span>
+        <h2 class="page-title">Your Quick Mirror Check</h2>
+        <p class="page-subtitle">Test your self-awareness instincts with 3 quick scenarios and save your favorite quotes from this issue!</p>
+
+        <div class="comic-grid">
+          <div class="quiz-box">
+            <div id="quizContainer">
+              <div class="quiz-question" id="quizQuestion"></div>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="quiz-feedback" id="quizFeedback"></div>
+              <button class="cta-btn" id="nextQuizBtn" style="display:none; margin-top:12px; padding:8px 18px; font-size:0.86rem;">Next Question →</button>
+            </div>
+            <div id="quizResult" style="display:none; text-align:center;">
+              <div style="font-size:2.4rem; margin-bottom:6px;">🎉</div>
+              <h3 style="font-family:'Poppins',sans-serif; color:#065F46; margin-bottom:6px;">Score: <span id="finalScore">3</span> / 3</h3>
+              <p style="font-size:0.94rem; color:#334155; font-weight:700; margin-bottom:12px;" id="badgeText"></p>
+              <button class="cta-btn" id="retakeQuizBtn" style="padding:8px 18px; font-size:0.86rem;">Retake Quiz ↻</button>
+            </div>
+          </div>
+
+          <!-- Comic SVG 6: Celebrating Maya with trophy -->
+          <div class="illustration-box" style="background: linear-gradient(145deg, #D1FAE5 0%, #FEF3C7 100%);">
+            <svg viewBox="0 0 380 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maya celebrating with a trophy and confetti">
+              <!-- Confetti -->
+              <rect x="44" y="96" width="12" height="12" rx="3" fill="#EC4899" transform="rotate(20 44 96)"/>
+              <circle cx="95" cy="88" r="7" fill="#38BDF8"/>
+              <rect x="305" y="92" width="12" height="12" rx="3" fill="#F59E0B" transform="rotate(-15 305 92)"/>
+              <circle cx="282" cy="140" r="6" fill="#10B981"/>
+              <!-- Speech Bubble -->
+              <rect x="55" y="14" width="270" height="46" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+              <text x="190" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#059669">You know yourself better already!</text>
+              <!-- Maya Celebrating -->
+              <path d="M124 270 C124 202, 256 202, 256 270 Z" fill="#10B981" stroke="#1E293B" stroke-width="4"/>
+              <circle cx="190" cy="148" r="38" fill="#FDBA74" stroke="#1E293B" stroke-width="4"/>
+              <path d="M152 142 Q190 98 228 142" fill="#1E293B"/>
+              <circle cx="177" cy="145" r="4" fill="#1E293B"/>
+              <circle cx="203" cy="145" r="4" fill="#1E293B"/>
+              <path d="M174 162 Q190 176 206 162" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Trophy -->
+              <text x="278" y="218" font-size="48">🏆</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Copyable Quote Gallery -->
+        <div class="quote-gallery">
+          <h3>✨ All 5 Core Quotes (Click any card to copy!)</h3>
+          <div class="gallery-grid" id="quoteGallery"></div>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+          <button class="cta-btn" id="restartBtn">↻ Restart Journey from Chapter 1</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="nav-footer">
+      <button class="nav-btn" id="prevBtn" disabled>← Previous Page</button>
+      <div class="page-counter" id="pageCounter">Page 1 of 6</div>
+      <button class="nav-btn primary" id="nextBtn">Next Page →</button>
+    </nav>
+  </div>
+
+  <!-- Toast message -->
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const totalPages = 6;
+    let currentPage = 1;
+
+    const pages = document.querySelectorAll('.page-card');
+    const dots = document.querySelectorAll('.step-dot');
+    const progressFill = document.getElementById('progressFill');
+    const pageCounter = document.getElementById('pageCounter');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function goToPage(pageNum) {
+      if (pageNum < 1 || pageNum > totalPages) return;
+      currentPage = pageNum;
+
+      // Update body theme
+      document.body.className = `theme-${currentPage}`;
+
+      // Show active page
+      pages.forEach(p => p.classList.toggle('active', Number(p.dataset.page) === currentPage));
+
+      // Update dots
+      dots.forEach(d => {
+        const n = Number(d.dataset.page);
+        d.classList.toggle('active', n === currentPage);
+        d.classList.toggle('completed', n < currentPage);
+      });
+
+      // Update progress & counter
+      progressFill.style.width = `${(currentPage / totalPages) * 100}%`;
+      pageCounter.textContent = `Page ${currentPage} of ${totalPages}`;
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.textContent = currentPage === totalPages ? 'Journey Complete 🎉' : 'Next Page →';
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Navigation Listeners
+    prevBtn.addEventListener('click', () => goToPage(currentPage - 1));
+    nextBtn.addEventListener('click', () => goToPage(currentPage + 1));
+    document.getElementById('startJourneyBtn').addEventListener('click', () => goToPage(2));
+    document.getElementById('restartBtn').addEventListener('click', () => goToPage(1));
+    dots.forEach(dot => dot.addEventListener('click', () => goToPage(Number(dot.dataset.page))));
+
+    // Keyboard arrow support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToPage(currentPage + 1);
+      if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
+    });
+
+    // Page 2 Pillar Cards
+    const pillarCards = document.querySelectorAll('.pillar-card');
+    const pillarDetail = document.getElementById('pillarDetail');
+    pillarCards.forEach(card => {
+      card.addEventListener('click', () => {
+        pillarCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        pillarDetail.textContent = card.dataset.detail;
+      });
+    });
+
+    // Page 3 Internal / External Lens Toggle
+    const btnInternal = document.getElementById('btnInternal');
+    const btnExternal = document.getElementById('btnExternal');
+    const lensPanel = document.getElementById('lensPanel');
+
+    btnInternal.addEventListener('click', () => {
+      btnInternal.classList.add('active');
+      btnExternal.classList.remove('active');
+      lensPanel.innerHTML = `
+        <h3>💖 Internal Self-Awareness</h3>
+        <p>Knowing your own values, passions, triggers, and emotional patterns clearly—even during hectic weeks.</p>
+        <div class="example-chip">Example: Realizing, “I get irritable when I’m overwhelmed by deadlines.”</div>
+      `;
+    });
+
+    btnExternal.addEventListener('click', () => {
+      btnExternal.classList.add('active');
+      btnInternal.classList.remove('active');
+      lensPanel.innerHTML = `
+        <h3>👀 External Self-Awareness</h3>
+        <p>Understanding how other people perceive you—your tone, body language, and impact in a room.</p>
+        <div class="example-chip" style="background:#EDE9FE;border-color:#7C3AED;color:#4C1D95;">Example: Noticing that when you interrupt, colleagues shut down.</div>
+      `;
+    });
+
+     // Page 4 Interactive Pause Widget
+    const pauseData = {
+      1: "“I just received a last-minute request when my plate is already full. That’s what sparked my tension.”",
+      2: "“I’m feeling overwhelmed and protective of my evening—not actually angry at my teammate.”",
+      3: "“I’ll reply calmly: ‘I can review this first thing tomorrow morning so I give it full focus.’”"
+    };
+    const pauseBtns = document.querySelectorAll('.pause-step-btn');
+    const pauseOutput = document.getElementById('pauseOutput');
+    pauseBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pauseBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        pauseOutput.textContent = pauseData[btn.dataset.step];
+      });
+    });
+
+    // Page 5 Accordion Habit Cards
+    document.querySelectorAll('.habit-header').forEach(header => {
+      header.addEventListener('click', () => {
+        header.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Page 6 Mini-Quiz
+    const quizItems = [
+      {
+        q: "1. You feel upset after a meeting. Which question gives the most actionable clarity?",
+        options: [
+          "Why am I always so sensitive like this?",
+          "What triggered this reaction, and what do I need right now?"
+        ],
+        correct: 1,
+        feedback: "Spot on! Asking 'What' shifts you from overthinking to clear action."
+      },
+      {
+        q: "2. Noticing that colleagues go quiet when you interrupt is an example of:",
+        options: [
+          "External Self-Awareness",
+          "Internal Self-Awareness"
+        ],
+        correct: 0,
+        feedback: "Yes! External self-awareness is seeing your impact on the people around you."
+      },
+      {
+        q: "3. What is the real goal of self-awareness?",
+        options: [
+          "Finding perfection so you never make mistakes",
+          "Understanding who you are today to gently guide who you become"
+        ],
+        correct: 1,
+        feedback: "Exactly! Clarity and kindness always beat harsh self-judgment."
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const nextQuizBtn = document.getElementById('nextQuizBtn');
+    const quizContainer = document.getElementById('quizContainer');
+    const quizResult = document.getElementById('quizResult');
+
+    function renderQuiz() {
+      const item = quizItems[qIndex];
+      quizQuestion.textContent = item.q;
+      quizOptions.innerHTML = '';
+      quizFeedback.textContent = '';
+      nextQuizBtn.style.display = 'none';
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+          if (i === item.correct) {
+            btn.classList.add('correct');
+            score++;
+          } else {
+            btn.classList.add('wrong');
+          }
+          quizFeedback.textContent = item.feedback;
+          nextQuizBtn.style.display = 'inline-flex';
+          nextQuizBtn.textContent = qIndex === quizItems.length - 1 ? 'See My Badge 🏆' : 'Next Question →';
+        });
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    nextQuizBtn.addEventListener('click', () => {
+      qIndex++;
+      if (qIndex < quizItems.length) {
+        renderQuiz();
+      } else {
+        quizContainer.style.display = 'none';
+        quizResult.style.display = 'block';
+        document.getElementById('finalScore').textContent = score;
+        document.getElementById('badgeText').textContent =
+          score === 3 ? "Mirror Master Badge Unlocked! 🌟" :
+          score === 2 ? "Reflective Explorer Badge Unlocked! 🧭" :
+          "Curious Beginner Badge Unlocked! 🌱";
+      }
+    });
+
+    document.getElementById('retakeQuizBtn').addEventListener('click', () => {
+      qIndex = 0;
+      score = 0;
+      quizContainer.style.display = 'block';
+      quizResult.style.display = 'none';
+      renderQuiz();
+    });
+
+    renderQuiz();
+
+    // Quote Gallery (Click to Copy)
+    const allQuotes = [
+      { tag: "Personal Growth", bg: "linear-gradient(135deg,#FF6F61,#D9468F)", text: "Self-awareness isn't about finding perfection within yourself; it's about having the courage to understand who you are today so you can gently guide who you become tomorrow." },
+      { tag: "Tough Moments", bg: "linear-gradient(135deg,#2563EB,#06B6D4)", text: "Every time you pause to notice your own thoughts and reactions, you take back your power—turning moments of stress into opportunities for wisdom and calm." },
+      { tag: "Confidence & Kindness", bg: "linear-gradient(135deg,#EC4899,#8B5CF6)", text: "Understanding yourself deeply is one of the kindest gifts you can give to both yourself and the people around you. It replaces harsh self-judgment with clarity, empathy, and quiet confidence." },
+      { tag: "Short & Encouraging", bg: "linear-gradient(135deg,#0D9488,#10B981)", text: "Growth doesn't begin with changing who you are; it begins with truly getting to know yourself." },
+      { tag: "Leadership & Teamwork", bg: "linear-gradient(135deg,#D97706,#7C3AED)", text: "When you know your own strengths and blind spots, you don't just grow individually—you create space for everyone around you to feel understood, safe, and respected." }
+    ];
+
+    const gallery = document.getElementById('quoteGallery');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    allQuotes.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'g-quote-card';
+      card.style.background = q.bg;
+      card.innerHTML = `<span>${q.tag}</span><p>“${q.text}”</p><small>Click to copy</small>`;
+      card.addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = `"${q.text}"`;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Quote copied to clipboard! ✨');
+      });
+      gallery.appendChild(card);
+    });
+  </script>
+</body>
+</html>
